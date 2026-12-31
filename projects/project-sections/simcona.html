@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | simcona</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>Simcona co-op</h2>
+        </div>
+        <p class="time-period">Sept 2026 - Dec 2026</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>Manufacturing engineering</p></li>
+            <li><p>3D Design for ease of production</p></li>
+            <li><p>Work instruction creation</p></li>
+            <li><p>Documentation for future use in production</p></li>
+            <li><p>Soldering, machine operation</p></li>
+            <li><p>Assmebly work from engineering drawings</p></li>
+        </ul>
+    </div>
+
+    <p>
+        At Simcona I was originally hired to simply build industrial control panels. By the end I was organizing line setup, writing work instructions, and the go to person for jig design. The jig work that I completed included a 25 piece jig set for a starting line; it decreased assembly time by an estimated ~15% while increasing product consistency and reduced assembler strain. 
+        <br>
+        My work on this assembly line included a complete in depth visual work instructions set for the mechanical build of this line
+        <br><br>
+        After my work on this line I assisted our electrical engineer with assembling the first articles for another customer. I became an expert on their products: I organized the production area, part carts, and assembly stations, I marked up engineering drawings for clarity, and trained the line lead who would take over the area. 
+        <br><br>
+        The co-op was a good introduction to manufacturing engineering, I gained product floor experience, worked closely with the engineering team, and most importantly was able to improve the lives of the people I had the opportunity to work with. 
+        <br><br>
+        <b>Note: </b>I am significantly limited in the level of detail I can give and the photos I can provide
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/simcona/cart-organization.webp", "../img/simcona/wire-holder-drawing.webp", "../img/simcona/3D-red-sticky.webp"]'
+        data-captions='["Engineering room label ribbon organization", "Jig assmebly documentation", "Jig in use on panel to assist in placing 38 stickies"]'>
+        <img src="../img/simcona/cart-organization.webp" alt="" class="img-project enlargeable" width="400">
+        <div class="nav-btn">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">Engineering room label ribbon organization</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>

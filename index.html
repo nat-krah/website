@@ -1,3 +1,7 @@
+<!--
+Maybe remove dark mode?
+-->
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,14 +14,13 @@
 
     <!-- Favicon -->
     <link rel="icon" href="assets/faveicon.svg" type="image/svg+xml">
-
-    <!-- Styles & scripts -->
-    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/index.css">
     <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="scripts/popup-toggle.js"></script>
     <script defer src="scripts/light-dark-toggle.js"></script>
-    <script defer src="scripts/about-toggle.js"></script>
 </head>
-
 <body>
     <div class="wrapper">
         <header>
@@ -25,49 +28,67 @@
                 <i class="home-icon" data-feather="settings"></i>
                 <h1 class="home-text">nat-krah</h1>
             </a>
-            <a id="theme-toggle" class="btn">
+            <button id="theme-toggle" class="btn">
                 <i data-feather="power" class="theme-toggle-icon"></i>
-            </a>
+            </button>
         </header>
 
-        <main>
+
+            <main>
             <!-- About overlay -->
-            <div class="about">
+            <div id ="about" class="popUp">
                 <div class="about-content">
                     <h2>About</h2>
-                    <img src="img/mainPhoto.webp" alt="Nat Krah" id="about-image" width="300">
-                    <div class="flex-center">
-                        <p>
-                            Hi! <br>
-                            I'm Nat, a third-year mechanical engineering student at RIT, pursuing a master's degree with a dual focus in aerospace and computer engineering.
-                            From building Lego robots in elementary school, to programming CNC mills for precision parts in high school, to leading the construction of a soft-body robotic tentacle.
-                            My life has been a series of projects, and this website is an attempt to document its highlights.
-                            <br><br>
-                            Throughout my life I have been fascinated by the technical world around me, and have loved learning everything I can.
-                            I have pushed myself to pursue as many engineering areas as possible and focused on being interdisciplinary.
-                        </p>
+                    <div class="about-info-wrapper">
+                        <div class="about-text-wrapper">
+                            <div class="about-overview">
+                                <p class="about-overview-header">Studying</p>
+                                <p class="about-overview-text">
+                                    M.E. & B.S. in Mechanical Engineering<br>
+                                    Concentration in Aerospace engineering<br>
+                                    RIT third year, Class of 2029
+                                </p>
+                                <p class="about-overview-header">Skills</p>
+                                <p class="about-overiew-text">
+                                    Onshape Associates Certified + 6 years experience<br>
+                                    Programming: Python, C++, Matlab, LabVIEW<br>
+                                    Production floor & VKS instructions<br>
+                                    Lead across multiple projects
+                                </p>
+                                
+                            </div>
+                            <img id="about-left-img" src="img/mainPhoto.webp" alt="Nat Krah"width="300">
+
+                            <p class="about-text">
+                                Hi! <br>
+                                I'm Nat, a third-year mechanical engineering student at RIT, pursuing a master's degree with a dual focus in aerospace and computer engineering.
+                                From building Lego robots in elementary school, to programming CNC mills for precision parts in high school, to leading the construction of a soft-body robotic tentacle.
+                                My life has been a series of projects, and this website is an attempt to document its highlights.
+                                <br><br>
+                                Throughout my life I have been fascinated by the technical world around me, and have loved learning everything I can.
+                                I have pushed myself to pursue as many engineering areas as possible and focused on being interdisciplinary.
+                            </p>
+                        </div>
+                        <img id="about-right-img" src="img/mainPhoto.webp" alt="Nat Krah" width="300">
                     </div>
                 </div>
             </div>
 
+
             <!-- Navigation cards -->
             <div class="cards">
-                <div id="aboutBtn" class="card btn">
+                <div class="card btn aboutPopUpBtn">
                     <h3>About</h3>
                     <p>A bit about me</p>
                 </div>
-                <div class="card btn">
-                    <a href="projects/projects.html">
-                        <h3>Projects</h3>
-                        <p>A glimpse into what I do</p>
-                    </a>
-                </div>
-                <div class="card btn">
-                    <a href="assets/Nat Krah Resume.pdf" target="_blank">
-                        <h3>Resume</h3>
-                        <p>My experience and skills</p>
-                    </a>
-                </div>
+                <a class="card btn" href="projects/projects.html">
+                    <h3>Projects</h3>
+                    <p>A glimpse into what I do</p>
+                </a>
+                <a class="card btn" href="assets/Nat Krah Resume.pdf" target="_blank">
+                    <h3>Resume</h3>
+                    <p>My experience and skills</p>
+                </a>
                 <div class="card btn">
                     <h3>Website Customization</h3>
                     <p>Coming soon</p>
@@ -79,9 +100,11 @@
             <ul class="footer-items">
                 <li><a href="https://github.com/nat-krah" target="_blank"><i data-feather="github" class="footer-icon"></i></a></li>
                 <li><a href="https://www.linkedin.com/in/nat-krah/" target="_blank"><i data-feather="linkedin" class="footer-icon"></i></a></li>
-                <li><a href="mailto:nmk9990@rit.edu" target="_blank"><i data-feather="mail" class="footer-icon"></i></a></li>
+                <li><a href="mailto:nmk9990@rit.edu"><i data-feather="mail" class="footer-icon"></i></a></li>
+                <li><a href="tel:+12073188509"><i data-feather="phone" class="footer-icon"></i></a></li>
             </ul>
         </footer>
+
     </div>
 
     <script>feather.replace();</script>

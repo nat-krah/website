@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | Website</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>Personal Website</h2>
+            <a href="https://github.com/nat-krah/website" target="_blank" class="btn nowrap section-btn">
+                <i data-feather="github"></i>
+                <p>Github</p>
+            </a>
+        </div>
+        <p class="time-period">May 2025 - Present</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>HTML, CSS, JavaScript</p></li>
+            <li><p>Graphic Design</p></li>
+            <li><p>Design for readability</p></li>
+            <li><p>Information architecture</p></li>
+        </ul>
+    </div>
+
+    <p>
+        I developed this website as a complete redesign of my <a href="https://old.nat-krah.com/" target="_blank" class="in-text-link">previous portfolio</a>, created in the summer of 2025.
+        Both were designed to showcase my projects over the years as I've developed technically, and were built from the ground up using HTML, CSS, and JavaScript.
+        <br><br>
+        I chose to write the code myself, rather than use a website builder, because I wanted to understand the inner workings of webpages.
+        I want to know as much of the technical world around me as possible.
+        It has been fascinating to peer behind the front of websites and understand how elements are created and modified.
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/website-img/old-nat-krah.webp", "../img/website-img/code.webp"]'
+        data-captions='["Old homepage", "Website code"]'>
+
+        <img class="img-project enlargeable" src="../img/website-img/old-nat-krah.webp" alt="Old homepage" width="400">
+        <div class="nav-buttons">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">Old homepage</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>

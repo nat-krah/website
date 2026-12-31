@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | Floating Wind Turbine</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>Floating Wind Turbine</h2>
+        </div>
+        <p class="time-period">Feb 2024 - May 2024</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>Fluids analysis</p></li>
+            <li><p>Prototype design and testing</p></li>
+            <li><p>CNC Machining</p></li>
+        </ul>
+    </div>
+
+    <p>
+        After passing several key climate change tipping points, now more than ever it is vital that we work to build clean and reliable energy sources.
+        UMaine has organized efforts to encourage students to create new methods of supporting wind turbines for further development in the Gulf of Maine.
+        We have a massive resource which could be used to power a substantial portion of Maine.
+        <br><br>
+        A group of friends and I decided to compete in UMaine's competition.
+        We designed a spar-style wind turbine base. My work focused on creating several prototypes and applying hydrostatic fluid principles to find the optimal height, width, and weight ratio for maximum stability.
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/wind-turbine/windstorm.webp", "../img/wind-turbine/prototype.webp", "../img/wind-turbine/base-in-car.webp"]'
+        data-captions='["Competing at UMaine&#39;s Windstorm Challenge", "Wind turbine base prototype", "Getting ready for competition!"]'>
+
+        <img class="img-project enlargeable" src="../img/wind-turbine/windstorm.webp" alt="Competing at UMaine's Windstorm Challenge" width="400">
+        <div class="nav-buttons">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">Competing at UMaine's Windstorm Challenge</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>

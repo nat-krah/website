@@ -1,0 +1,321 @@
+.wrapper{
+    gap: 2rem;
+}
+
+main{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+}
+
+/* ============================================================ *\
+ * Subsection projects
+\* ============================================================ */
+
+.subsection{
+    background-color: var(--bg);
+    overflow: hidden;
+}
+
+/*Info at top of section*/
+.section-info{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-content: center;
+    width: 100%;
+}
+.section-info-left{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.section-info-left a{
+    padding: 6px 8px 6px 8px;
+}
+.section-info h2 {
+    padding: 0;
+    margin: 0;
+}
+.section-info a {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+@media (max-width: 600px) {
+    .section-info p{
+        display: none;
+    }
+}
+
+/*Skills at top*/
+.skills-wrapper{
+    background-color: var(--bg-dark);
+    border: 2px solid var(--border-muted);
+    width: 100%;
+    min-width: 100px;
+    border-radius: .5rem;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+}
+.skills-header{
+    margin: 1rem 1rem 0rem;
+}
+.skills{
+    margin: 0rem 1rem 1rem 2.5rem;
+}
+
+/*Body*/
+.read-more-content {
+    display: none;
+}
+
+/*content below text body*/
+.project-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+/*btns*/
+.section-btn {
+    padding: 5px;
+    padding-top: 6px;
+}
+.section-btn p {
+    font: var(--h4);
+    font-weight: 400;
+    margin: 0;
+    color: inherit;
+    width: fit-content;
+}
+.read-more-btn {
+    background-color: var(--bg-light);
+}
+/*arrow btn*/
+.img-nav-btn {
+    background-color: rgb(0,0,0,0);
+    width: 30px;
+    height: 30px;
+    padding-top: 4px;
+}
+.prev-btn {
+    margin-right: .75rem;
+}
+
+/*img*/
+.img-project {
+    border: 3px solid var(--primary);
+    max-width:75%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    margin-top: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 12px;
+}
+
+/* ============================================================ *\
+ * Projects
+\* ============================================================ */
+
+.project-list{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.project-frame {
+    background-color: var(--bg);
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 1.25rem;
+
+    margin-top: 2rem;
+}
+
+.project-frame iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 0;
+}
+
+body.subsection {
+    margin: 0;
+    height: auto;
+    min-height: 0;          /* in case styles.css makes body full-screen */
+    display: flow-root;     /* keeps child margins inside the measured height */
+}
+
+/* ============================================================ *\
+ * Sidebar
+\* ============================================================ */
+
+.sidebar-container{
+    display: flex;
+    height: stretch;
+    align-self: stretch;
+    min-height: 100vh;
+    z-index: 100;
+
+    pointer-events: none;
+    overflow-x: clip;
+}
+
+.sidebar-hide{
+    width: 2rem;
+    height: 2rem;
+    pointer-events: all;
+    position: sticky;
+    top: 40px;
+    transition: transform 0.2s;
+    margin: 4px;
+}
+.sidebar-hide.flipped { 
+    transform: rotate(180deg); 
+    transform: scaleX(-1); 
+}
+
+.sidebar-nav{
+    height: fit-content;
+    white-space: nowrap;
+    pointer-events: all;
+    position: sticky;
+    top: 40px;
+    width: 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    transition: margin-left 0.3s ease, visibility 0.3s;
+}
+
+.sidebar-nav a{
+    height: 1.25rem;
+    margin-bottom: .5rem;
+}
+a.sidebar-last-item{
+    margin-bottom: 1.5rem;
+}
+.sidebar-nav a:hover{
+    transform: translateX(0.5rem);
+}
+.sidebar-nav a:last-child{
+    margin-bottom: 0px;
+}
+.sidebar-nav a.active {
+    color: var(--primary);
+    transform: translateX(0.5rem);
+}
+
+.sidebar-nav.hidden{
+    margin-left: -180px;
+    visibility: hidden;
+}
+
+.sidebar-icon-mobile-container{
+    position: absolute;
+    top: 0rem;
+    right: -.5rem;
+    width: fit-content;
+    height: stretch;
+    align-self: stretch;
+    pointer-events: none;
+    display: none;
+}
+
+.sidebar-icon-mobile{
+    position: sticky;
+    background-color: var(--bg-light);
+    top: 30px;
+
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    
+    border-radius: 20px;
+    pointer-events: all;
+    z-index: 1000;
+}
+
+@media (max-width: 860px){
+    .wrapper{
+        width: 100vw;
+    }
+
+    .sidebar-hide{
+        display: none;
+    }
+
+    .sidebar-container{
+        position: absolute;
+        top: 3rem;
+        right: -.5rem;
+        overflow-x: clip;
+    }
+
+    .sidebar-nav{
+        top: 5rem;
+        background-color: var(--bg-light);
+        border-radius: 10px;
+        padding: 15px;
+        min-width: 26ch;
+        box-shadow: var(--shadow-s);
+        transition: margin-right 0.3s ease, visibility 0.3s;
+    }
+
+    .sidebar-nav.hidden{
+        margin-right: -180px;
+        visibility: hidden;
+    }
+
+    .sidebar-icon-mobile-container{
+        display: block;
+    }
+
+    main:has(.sidebar-nav:not(.hidden)) .project-frame {
+        cursor: pointer;   /* helps iOS Safari register the tap */
+    }
+
+    main:has(.sidebar-nav:not(.hidden)) .project-frame iframe {
+        pointer-events: none;
+    }
+}
+
+/* ============================================================ *\
+ * Entrance animations
+\* ============================================================ */
+
+.wrapper > header  { animation: from-top  0.5s ease-out backwards; }
+.sidebar-container { animation: from-left 0.5s ease-out backwards; }
+
+.project-list > * { animation: rise 0.5s ease-out 0.2s backwards; }
+.project-list > :nth-child(3) { animation-delay: 0.3s; }  /* first project */
+.project-list > :nth-child(4) { animation-delay: 0.4s; }  /* second project */
+
+@keyframes from-top {
+  from { transform: translateY(-150%); opacity: 0; }
+}
+@keyframes from-left {
+  from { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes rise {
+  from { transform: translateY(30px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper > header, .sidebar-container, .project-list > * { animation: none; }
+}

@@ -1,36 +1,23 @@
 // =============================
 // Light / dark mode toggle
 // =============================
-const body      = document.body;
-const toggleBtn = document.querySelector("#theme-toggle");
 const THEME_KEY = "theme";
 
 function applyTheme(theme) {
-  if (theme === "dark") {
-    body.classList.add("dark");
-  } else {
-    body.classList.remove("dark");
-  }
-}
-
-function getPreferredTheme() {
-  if (localStorage.getItem(THEME_KEY) != null){
-    return localStorage.getItem(THEME_KEY)
-  } else{
-    return "light";
-  }
-}
-
-function setTheme(theme) {
-  applyTheme(theme);
-  localStorage.setItem(THEME_KEY, theme);
+    document.body.classList.toggle("dark", theme === "dark");
 }
 
 // Initialise on load
-setTheme(getPreferredTheme());
+applyTheme(localStorage.getItem(THEME_KEY));
 
-// Toggle on button click
-toggleBtn.addEventListener("click", () => {
-  const isDark = body.classList.contains("dark");
-  setTheme(isDark ? "light" : "dark");
+// Toggle on button click (subsections don't have the button)
+document.querySelector("#theme-toggle")?.addEventListener("click", () => {
+    const theme = document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(theme);
+    localStorage.setItem(THEME_KEY, theme);
+});
+
+// Update when another document changes the theme
+window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) applyTheme(e.newValue);
 });

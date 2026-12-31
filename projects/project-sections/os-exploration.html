@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | OS Exploration</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>OS Exploration</h2>
+            <a href="https://github.com/nat-krah/snake-cpp" target="_blank" class="btn nowrap section-btn">
+                <i data-feather="github"></i>
+                <p>Github</p>
+            </a>
+        </div>
+        <p class="time-period">May 2025 - Aug 2025</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>System understanding</p></li>
+            <li><p>Software design & programming in C++</p></li>
+            <li><p>Linux</p></li>
+            <li><p>Git</p></li>
+        </ul>
+    </div>
+
+    <p>
+        Most software abstracts away the machine beneath it. I went the other direction.
+        <br><br>
+        When I got a new laptop, rather than reinstalling Windows or picking up a polished linux distro, I installed Arch Linux. 
+        Arch's philosophy is that nothing is set up for you: no desktop environment, no package defaults, no hand-holding. 
+        To build a working system one needs to understand how each layer of a desktop environment actually fits together: the bootloader, the init system, the compositor, the display server, the window manager. 
+        The deliberate choice of each tool makes the system custom fit for the user, greatly reducing bloatware and streamlining workflows.
+        <br><br>
+        To push deeper, I wrote Snake from scratch in C++ to run on the terminal. 
+        The goal was to understand what actually happens when a program talks to a terminal and strengthen my relationship with C++. 
+        Using strictly ANSI escape codes, terminal flags, and the C++ standard library. 
+        I built a game loop, renderer that writes directly to stdout, keyboard interpreter, and dynamic game customization. 
+        <br><br>
+        The code for this project can be found <a href="https://github.com/nat-krah/snake-cpp" class="in-text-link" target="_blank">here</a>.
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/snake-arch/intro-sequence.webp", "../img/snake-arch/fastfetch.webp", "../img/snake-arch/desktop.webp", "../img/snake-arch/gameplay.webp"]'
+        data-captions='["Snake game intro sequence", "Terminal with Fastfetch", "Hyprland Desktop", "Snake gameplay"]'>
+
+        <img class="img-project enlargeable" src="../img/snake-arch/intro-sequence.webp" alt="Snake game intro sequence" width="400">
+        <div class="nav-buttons">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">Snake game intro sequence</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>

@@ -11,13 +11,25 @@
     <!-- Favicon -->
     <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
 
-    <!-- Styles & scripts -->
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="project-styles.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/projects.css">
     <script src="https://unpkg.com/feather-icons"></script>
-    <script defer src="../scripts/enlarge-img.js"></script>
+    <script defer src="../scripts/enlarge.js"></script>
+    <script defer src="../scripts/sidebar.js"></script>
     <script defer src="../scripts/light-dark-toggle.js"></script>
-    <script defer src="project-script.js"></script>
+
+    <script>
+    window.addEventListener('message', (event) => {
+        if (event.data?.type !== 'frame-height') return;
+
+        document.querySelectorAll('.project-frame iframe').forEach((frame) => {
+        if (frame.contentWindow === event.source) {
+            frame.style.height = event.data.height + 'px';
+        }
+        });
+    });
+    </script>
+
 </head>
 
 <body>
@@ -33,466 +45,115 @@
         </header>
 
         <main>
+
             <!-- Mobile sidebar toggle -->
             <div class="sidebar-icon-mobile-container">
                 <i class="sidebar-icon-mobile btn" data-feather="menu"></i>
             </div>
+            
+            <div class="sidebar-container">
+                <p class="sidebar-nav">
+                    <b>CO-OP Projects</b>
+                    <a href="#simcona" class="sidebar-last-item ">Simcona</a>
 
-            <!-- Sidebar navigation -->
-            <div class="sidebar">
-                <div class="sidebar-nav-container">
-                    <nav class="sidebar-nav">
-                        <a href="../index.html"><p>Home</p></a>
-                        <a href="#all-seeing-eye"><p>All Seeing Eye</p></a>
-                        <a href="#led-board" style="display: none;"><p>LED Board</p></a>
-                        <a href="#cubesat"><p>SPEX CubeSat</p></a>
-                        <a href="#ballista"><p>Strengths Ballista</p></a>
-                        <a href="#website"><p>Personal Website</p></a>
-                        <a href="#snake-arch"><p>Terminal & OS Exploration</p></a>
-                        <a href="#vex-over-under"><p>Vex Over Under</p></a>
-                        <a href="#floating-turbine"><p>Floating Wind Turbine</p></a>
-                        <a href="#vex-spin-up"><p>Vex Spin Up</p></a>
-                        <a href="#snake" style="display: none;"><p>Snake in Terminal</p></a>
-                        <a href="#lunar-lander" style="display: none;"><p>Lunar Lander</p></a>
-                        <a href="#chime-machine"><p>Chime Machine</p></a>
-                        <a href="#sandy"><p>Sandy Beach Cleanup</p></a>
-                    </nav>
-                    <i id="hide-side" class="sidebar-icon btn" data-feather="chevron-left"></i>
-                </div>
-            </div>
+                    <b>Club Projects</b>
+                    <!--a href="#launch">RIT Launch Initiative</a-->
+                    <a href="#all-seeing-eye">All Seeing Eye</a>
+                    <a href="#cubesat">SPEX CubeSat</a>
+                    <a href="#vex-over-under">VEX Over Under</a>
+                    <a href="#vex-spin-up">Vex Spin Up</a>
+                    <a href="#sandy" class="sidebar-last-item">Beach Cleanup Robot</a>
 
-            <!-- Project list -->
+                    <b>Personal Projects</b>
+                    <a href="#led-board">LED Board</a>
+                    <a href="#website">Personal Website</a>
+                    <a href="#os-exploration" class="sidebar-last-item">OS Exploration</a>
+
+                    <b>Class Projects</b>
+                    <a href="#ballista">Strengths Lab ballista</a>
+                    <a href="#chime-machine">Chime Machine</a>
+                    <a href="#floating-turbine">Floating Wind Turbine</a>
+                    <!--a href="#e-car" class="sidebar-link">Electric Car</a-->
+                </p>
+                <i id="sidebar-hide" class="sidebar-hide btn" data-feather="chevron-left"></i>
+
+                
+            </div>  
+        
             <div class="project-list">
                 <h1>Projects</h1>
                 <p>A glimpse into what I do</p>
 
-                <!-- All Seeing Eye -->
-                <section id="all-seeing-eye">
-                    <div class="section-info">
-                        <h2>All Seeing Eye</h2>
-                        <a href="https://github.com/Engineering-House/All-Seeing-Eye" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="github"></i>
-                            <p>Github</p>
-                        </a>
-                        <a href="https://rit.onshape.com/documents/d315db12e19ef341968bee84/v/03e53a73487d131637ff2538/e/e84603ccf09b76294c0a28cb?showReturnToWorkspaceLink=true" target="_blank" class="btn nowrap section-btn onshape-icon-wrapper">
-                            <svg class="onshape-icon feather" xmlns="http://www.w3.org/2000/svg" viewBox="380.1 179.5 258.9 298.6">
-                                <polygon points="558.7 208.2 508.9 179.5 380.1 253.9 380.1 320.5 431.2 350.8 431.2 282 558.7 208.2"/>
-                                <polygon points="380.1 342.4 380.1 403.4 509.6 478.1 566.3 445.5 566.3 382.9 508.9 420.3 380.1 342.4"/>
-                                <polygon points="585.5 285.3 525.3 250.6 578.5 219.7 639 254.3 639 403.4 585.4 434.3 585.5 285.3"/>
-                                <polygon points="528.6 274.2 506.8 261.6 450.2 294.3 450.2 323.5 472.5 336.7 472.5 306.7 528.6 274.2"/>
-                                <polygon points="450.2 335.3 450.2 362 508.9 397.3 533.1 382.4 533.1 355.6 508.9 371 450.2 335.3"/>
-                                <polygon points="542.8 309.7 516 294.2 539.5 280.5 566.3 295.9 566.3 361.4 542.8 376.2 542.8 309.7"/>
-                            </svg>
-                            <p>Onshape</p>
-                        </a>
-                        <p class="time-period">Aug 2024 - Present</p>
-                    </div>
-
-                    <div class="project-description">
-                        <p>
-                            The "All Seeing Eye" is a soft-body robotics tentacle that uses computer vision to track and face people as they pass.
-                            As project lead I reorganized efforts for a complete redesign of the tentacle structure, implementing the first design to work since the project's conception in 2022.
-                            Outside of leadership, I focused my efforts on perfecting the eye structure and writing controls code.
-                            <br><br>
-                            As lead I organized meetings, created timelines, ordered parts, and negotiated with RIT for a table at Maker Fair and Imagine RIT.
-                        </p>
-                        <p class="read-more-content">
-                            <br>
-                            The tentacle consists of 8 identical plates stacked on each other, each section separated by a 3D-printed TPU part.
-                            The tentacle is pulled by three cables, similar to a marionet.
-                            The eye, attached to the end, can move independently of the tentacle and has a set of eyelids to blink.
-                            The tentacle, eye, and camera are all connected to a Raspberry Pi that uses a Python script to read the camera feed, run a computer vision model, and control the movement of each section.
-                        </p>
-                    </div>
-
-                    <div class="project-content"
-                        data-img='["../img/all-seeing-eye/new-eye.webp", "../img/all-seeing-eye/eye-internals.webp", "../img/all-seeing-eye/test-eye.webp","../img/all-seeing-eye/old-eye.webp"]'
-                        data-captions='["All Seeing Eye prepared for Imagine RIT", "Internals of the eye", "New tentacle prototype", "Old tentacle mechanism"]'>
-
-                        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
-                        <img class="img-project enlargeable" src="../img/all-seeing-eye/new-eye.webp" alt="All Seeing Eye prepared for Imagine RIT" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">All Seeing Eye preparing for Imagine RIT</p>
-                    </div>
+                <!--simcona-->
+                <section id="simcona" class="project-frame">
+                    <iframe src="project-sections/simcona.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- LED Board (hidden) -->
-                <section id="led-board" style="display: none;">
-                    <h2>LED Board</h2>
-                    <p>
-                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid eum, illum nesciunt quia cumque sapiente quaerat vero, consectetur inventore at quidem rerum suscipit perferendis? Dolorem, eos? Expedita necessitatibus at veritatis ab dolorem animi, sapiente itaque quam, autem laboriosam maxime earum qui natus, praesentium eveniet accusamus ullam repudiandae similique esse vel.
-                    </p>
-                    <div class="project-content"
-                        data-img='[]'
-                        data-captions='[]'>
+                <!--launch>
+                <section id="launch" class="project-frame">
+                    <iframe src="project-sections/launch.html" frameborder="0"></iframe>
+                </section-->
 
-                        <img class="img-project enlargeable" src="https://placehold.co/600x400" alt="" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">LED Board</p>
-                    </div>
+                <!--all Seeing Eye-->
+                <section id="all-seeing-eye" class="project-frame">
+                    <iframe src="project-sections/all-seeing-eye.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- SPEX CubeSat -->
-                <section id="cubesat">
-                    <div class="section-info">
-                        <h2>SPEX CubeSat</h2>
-                        <p class="time-period">Aug 2024 - Aug 2025</p>
-                    </div>
-
-                    <p>
-                        In CubeSat we were exploring radiation deflection methods in search of lighter and cheaper ways to protect electronic components and astronauts.
-                        We were working on the design and construction of a small 1U CubeSat with several radiation sensors to prove mission success and get baseline data before expanding to a full research satellite.
-                        I served as payload lead, organizing efforts to design custom radiation detectors that would integrate within the CubeSat.
-                        <br><br>
-                        As payload lead I made sure we were on pace with the larger team.
-                        With little experience in PCB design and radiation, I taught myself KiCad, elementary circuits, and the core concepts of radiation physics.
-                        Using this knowledge I trained my peers.
-                    </p>
-                    <p class="read-more-content">
-                        <br>
-                        The payload board consists of three main sections: the controller, the scintillating counter, and the Geiger counter.
-                        To record each event, compile the results, and manage the data, we use an Arduino Nano, and on the final board would simply use the ATmega328.
-                        The chip connects to the greater CubeSat using a CAN bus.
-                        The Geiger counter followed a standard low-power handheld setup and the scintillating counter was modeled after <a href="http://www.cosmicwatch.lns.mit.edu/" class="in-text-link" target="_blank">Cosmic Watch's desktop muon detector</a>.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/cubesat/cubesat-at-imagine.webp", "../img/cubesat/geiger-scintillating.webp"]'
-                        data-captions='["CubeSat at Imagine RIT", "Scintillating and Geiger counter"]'>
-
-                        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
-                        <img class="img-project enlargeable" src="../img/cubesat/cubesat-at-imagine.webp" alt="CubeSat at Imagine RIT" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">CubeSat at Imagine RIT</p>
-                    </div>
+                <!--cubesat-->
+                <section id="cubesat" class="project-frame">
+                    <iframe src="project-sections/cubesat.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Strengths Ballista -->
-                <section id="ballista">
-                    <div class="section-info">
-                        <h2>Strengths Ballista</h2>
-                        <p class="time-period">Aug 2025 - Dec 2025</p>
-                    </div>
-
-                    <p>
-                        I worked in a group with three other engineers to design a small 3D-printed pumpkin-launching device.
-                        I was responsible for 3D printing, preparing the ballista for launch, and assisted extensively with the CAD design in OnShape.
-                        We applied strength lecture and lab concepts along with Ansys analysis to conduct a thorough analysis of the ballista.
-                        <br>
-                        No part of it broke even when subjected to over 100 lbs of force.
-                        <br>
-                        Our design was in the top 3 out of 36 teams for both range and strength-to-weight ratio.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/ballista/ballista2.webp", "../img/ballista/engineeringDrawing.webp", "../img/ballista/ballista1.webp"]'
-                        data-captions='["Final ballista design", "CAD exploded view", "First iteration of the ballista"]'>
-
-                        <img class="img-project enlargeable" src="../img/ballista/ballista2.webp" alt="Final ballista design" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Final ballista design</p>
-                    </div>
+                <!--vex-over-under-->
+                <section id="vex-over-under" class="project-frame">
+                    <iframe src="project-sections/vex-over-under.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Personal Website -->
-                <section id="website">
-                    <div class="section-info">
-                        <h2>Personal Website</h2>
-                        <a href="https://github.com/nat-krah/website" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="github"></i>
-                            <p>Github</p>
-                        </a>
-                        <p class="time-period">May 2025 - Present</p>
-                    </div>
-
-                    <p>
-                        I developed this website as a complete redesign of my <a href="https://old.nat-krah.com/" target="_blank" class="in-text-link">previous portfolio</a>, created in the summer of 2025.
-                        Both were designed to showcase my projects over the years as I've developed technically, and were built from the ground up using HTML, CSS, and JavaScript.
-                        <br><br>
-                        I chose to write the code myself, rather than use a website builder, because I wanted to understand the inner workings of webpages.
-                        I want to know as much of the technical world around me as possible.
-                        It has been fascinating to peer behind the front of websites and understand how elements are created and modified.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/website-img/old-nat-krah.webp", "../img/website-img/code.webp"]'
-                        data-captions='["Old homepage", "Website code"]'>
-
-                        <img class="img-project enlargeable" src="../img/website-img/old-nat-krah.webp" alt="Old homepage" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Old homepage</p>
-                    </div>
+                <!--vex-spin-up-->
+                <section id="vex-spin-up" class="project-frame">
+                    <iframe src="project-sections/vex-spin-up.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Snake in Unix Terminal -->
-                <section id="snake-arch" >
-                    <div class="section-info">
-                        <h2>Terminal & OS Exploration</h2>
-                        <a href="https://github.com/nat-krah/snake-cpp" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="github"></i>
-                            <p>Github</p>
-                        </a>
-                        <p class="time-period">May 2025 - Aug 2025</p>
-                    </div>
-                    <p>
-                        Most software abstracts away the machine beneath it. I went the other direction.
-                        <br><br>
-                        When I got a new laptop, rather than reinstalling Windows or picking up a polished distro, I installed Arch Linux. 
-                        Arch's philosophy is that nothing is set up for you: no desktop environment, no package defaults, no hand-holding. 
-                        To build a working system one needs to understand how each layer of a desktop environment actually fits together: the bootloader, the init system, the compositor, the display server, the window manager. 
-                        The deliberate choice of each tool makes the system custom fit for the user, greatly reducing bloatware and streamlining workflows.
-                        <br><br>
-                        To push deeper, I wrote Snake from scratch in C++ to run on the terminal. 
-                        The goal was to understand what actually happens when a program talks to a terminal and strengthen my relationship with C++. 
-                        Using strictly ANSI escape codes, terminal flags, and the C++ standard library. 
-                        I built a game loop, renderer that writes directly to stdout, keyboard interpreter, and dynamic game customization. 
-                        <br><br>
-                        The code for this project can be found <a href="https://github.com/nat-krah/snake-cpp" class="in-text-link" target="_blank">here</a>.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/snake-arch/intro-sequence.webp", "../img/snake-arch/fastfetch.webp", "../img/snake-arch/desktop.webp", "../img/snake-arch/gameplay.webp"]'
-                        data-captions='["Snake game intro sequence", "Terminal with Fastfetch", "Hyprland Desktop", "Snake gameplay"]'>
-
-                        <img class="img-project enlargeable" src="../img/snake-arch/intro-sequence.webp" alt="Snake game intro sequence" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Snake game intro sequence</p>
-                    </div>
+                <!--sandy-->
+                <section id="sandy" class="project-frame">
+                    <iframe src="project-sections/sandy.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Vex Over Under -->
-                <section id="vex-over-under">
-                    <div class="section-info">
-                        <h2>Vex Over Under</h2>
-                        <a href="https://docs.google.com/presentation/d/1QLLU6wRsXruq7wP_DeBp-vIeSC1auTgN/edit?usp=sharing&ouid=118344373854695580405&rtpof=true&sd=true" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="book-open"></i>
-                            <p>Documentation</p>
-                        </a>
-                        <p class="time-period">Apr 2023 - Apr 2024</p>
-                    </div>
-
-                    <p>
-                        VRC is the world's largest competitive robotics league.
-                        In my senior year of high school I co-led my robotics team to the state semi-finals.
-                        My primary focus outside of strict managerial tasks was prototyping, design work, writing controls code, and documentation.
-                        <br><br>
-                        As co-lead I trained underclassmen in CAD, C++, and machining, and created organizational documents and meetings outside of regular times to ensure readiness for competition.
-                        <br>
-                        I wrote over 100 pages of our ~170-page engineering notebook, which can be found <a href="https://docs.google.com/presentation/d/1QLLU6wRsXruq7wP_DeBp-vIeSC1auTgN/edit?usp=sharing&ouid=118344373854695580405&rtpof=true&sd=true" class="in-text-link" target="_blank">here</a>.
-                        <br>
-                        Each part was designed in OnShape; prototype parts were 3D printed, and final precision parts were run off a 3-axis CNC mill, operated by me.
-                    </p>
-                    <p class="read-more-content">
-                        <br>
-                        The first iteration of the robot was small (under six inches tall) and featured a pneumatic two-speed transmission between the catapult and drive.
-                        This allowed us to share power between the two systems and granted us both a fast, powerful drive and a powerful catapult.
-                        It had an intake to pick up and manipulate individual game elements, wings to push large quantities of game elements, and sleds to pop the base over the center barrier.
-                        <br><br>
-                        The second iteration was much taller, sitting at ~11 inches when folded and ~36 inches when blocking.
-                        This iteration utilized a raised puncher to launch triballs across the field, a pneumatic blocker to block other teams from launching triballs, and a more effective intake, sleds, and wings.
-                        It was designed around elevating to a B-tier, but the robot was simply too heavy for the lifting mechanism.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/vex-over-under/v1-red-leds.webp", "../img/vex-over-under/v1-folded.webp", "../img/vex-over-under/v2-blue-leds.webp"]'
-                        data-captions='["Robot v1 with red LEDs", "Robot v1 folded", "Robot v2, ready for autonomous mode"]'>
-
-                        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
-                        <img class="img-project enlargeable" src="../img/vex-over-under/v1-red-leds.webp" alt="Robot v1 with red LEDs" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Robot v1 with red LEDs</p>
-                    </div>
+                <!--led-board-->
+                <section id="led-board" class="project-frame">
+                    <iframe src="project-sections/led-board.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Floating Wind Turbine -->
-                <section id="floating-turbine">
-                    <div class="section-info">
-                        <h2>Floating Wind Turbine</h2>
-                        <p class="time-period">Feb 2024 - May 2024</p>
-                    </div>
-
-
-                    <p>
-                        After passing several key climate change tipping points, now more than ever it is vital that we work to build clean and reliable energy sources.
-                        UMaine has organized efforts to encourage students to create new methods of supporting wind turbines for further development in the Gulf of Maine.
-                        We have a massive resource which could be used to power a substantial portion of Maine.
-                        <br><br>
-                        A group of friends and I decided to compete in UMaine's competition.
-                        We designed a spar-style wind turbine base. My work focused on creating several prototypes and applying hydrostatic fluid principles to find the optimal height, width, and weight ratio for maximum stability.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/wind-turbine/windstorm.webp", "../img/wind-turbine/prototype.webp", "../img/wind-turbine/base-in-car.webp"]'
-                        data-captions='["Competing at UMaine&#39;s Windstorm Challenge", "Wind turbine base prototype", "Getting ready for competition!"]'>
-
-                        <img class="img-project enlargeable" src="../img/wind-turbine/windstorm.webp" alt="Competing at UMaine's Windstorm Challenge" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Competing at UMaine's Windstorm Challenge</p>
-                    </div>
+                <!--website-->
+                <section id="website" class="project-frame">
+                    <iframe src="project-sections/website.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Vex Spin Up -->
-                <section id="vex-spin-up">
-                    <div class="section-info">
-                        <h2>Vex Spin Up</h2>
-                        <a href="https://www.youtube.com/watch?v=wIZgvVDZc2Y" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="youtube"></i>
-                            <p>Competition</p>
-                        </a>
-                        <p class="time-period">Apr 2022 - Apr 2023</p>
-                    </div>
-                    <p>
-                        VRC is the world's largest competitive robotics league.
-                        In 2022, my team made it to the state semi-finals with a win rate of 92 percent (24 wins, 2 losses).
-                        My main responsibilities focused on storing discs, expansion, and documentation.
-                        <br><br>
-                        This was the first year that my team conducted proper documentation and I spearheaded this initiative.
-                        With success and momentum from the previous year, we wanted every opportunity we could use to succeed, and one criterion to push forward was proper documentation.
-                    </p>
-                    <p class="read-more-content">
-                        <br>
-                        Our first design featured a top-loading hopper, 3000 rpm flywheel, and a mecanum drive for strafing.
-                        It could shoot across the field but struggled shooting up close, and the intake consistently clogged.
-                        <br><br>
-                        Our second iteration featured a bottom-loading hopper, 4-wheel intake, string launcher, sleds (for pushing discs), and custom odometry for position tracking.
-                        This robot was significantly more competitive and the one we used to win the majority of our matches.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/vex-spin-up/3-crown.webp", "../img/vex-spin-up/disk.webp", "../img/vex-spin-up/string.webp"]'
-                        data-captions='["Robot with awards from one competition", "Robot launching discs", "Robot launching string"]'>
-
-                        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
-                        <img class="img-project enlargeable" src="../img/vex-spin-up/3-crown.webp" alt="Robot with awards from one competition" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Robot with awards from one competition</p>
-                    </div>
+                <!--os-exploration-->
+                <section id="os-exploration" class="project-frame">
+                    <iframe src="project-sections/os-exploration.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Lunar Lander (hidden) -->
-                <section id="lunar-lander" style="display: none;">
-                    <div class="section-info">
-                        <h2>Lunar Lander</h2>
-                        <a href="https://github.com/nat-krah/lunar-lander" target="_blank" class="btn nowrap section-btn">
-                            <i data-feather="github"></i>
-                            <p>Github</p>
-                        </a>
-                    </div>
-                    <p>
-                        Final project from my MECE 117 Programming for Engineers class.
-                        We were tasked with writing a simple lunar lander game in MATLAB. My game features custom terrain generation and unique graphics.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/lunar-lander/playing.webp", "../img/lunar-lander/landed.webp"]'
-                        data-captions='["Lunar lander gameplay", "Lunar lander landed"]'>
-
-                        <img class="img-project enlargeable" src="../img/lunar-lander/playing.webp" alt="Lunar lander gameplay" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Lunar lander gameplay</p>
-                    </div>
+                <!--ballista-->
+                <section id="ballista" class="project-frame">
+                    <iframe src="project-sections/ballista.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Chime Machine -->
-                <section id="chime-machine">
-                    <div class="section-info">
-                        <h2>Chime Machine</h2>
-                        <p class="time-period">Aug 2024 - Dec 2024</p>
-                    </div>
-                    <p>
-                        In my engineering design tools class, a group of engineers and I were tasked with designing a machine to play "Fallen Down" by Toby Fox.
-                        <br><br>
-                        The design consisted of two separate playing mechanisms: a cart suspended and moved over the set of chimes, and two hammers resting on cams.
-                        My main responsibility was building the frame and writing the code.
-                        <br><br>
-                        The frame would have been fairly simple if it didn't need to withstand the force of the suspended cart.
-                        My design used custom laser-cut pieces that secured larger structural beams.
-                        The code was written in C++. The cart position was tracked with a potentiometer and used a custom PID loop.
-                        <br><br>
-                        Our machine achieved a perfect score in design, execution, and functionality.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/chime-machine/final-chime.webp", "../img/chime-machine/frame-chime.webp"]'
-                        data-captions='["Final chime machine", "Chime machine frame"]'>
-
-                        <img class="img-project enlargeable" src="../img/chime-machine/final-chime.webp" alt="Final chime machine" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">Final chime machine</p>
-                    </div>
+                <!--chime-machine-->
+                <section id="chime-machine" class="project-frame">
+                    <iframe src="project-sections/chime-machine.html" frameborder="0"></iframe>
                 </section>
 
-                <!-- Sandy the Beach Cleanup Robot -->
-                <section id="sandy">
-                    <div class="section-info">
-                        <h2>Sandy the Beach Cleanup Robot</h2>
-                        <a href="https://cad.onshape.com/documents/49b528d1cb021abc2a8c8ecb/v/04075a05538f1be850938fe4/e/6a3fedb9bba1b67d192315f0?showReturnToWorkspaceLink=true" target="_blank" class="btn nowrap section-btn onshape-icon-wrapper">
-                            <svg class="onshape-icon feather" xmlns="http://www.w3.org/2000/svg" viewBox="380.1 179.5 258.9 298.6">
-                                <polygon points="558.7 208.2 508.9 179.5 380.1 253.9 380.1 320.5 431.2 350.8 431.2 282 558.7 208.2"/>
-                                <polygon points="380.1 342.4 380.1 403.4 509.6 478.1 566.3 445.5 566.3 382.9 508.9 420.3 380.1 342.4"/>
-                                <polygon points="585.5 285.3 525.3 250.6 578.5 219.7 639 254.3 639 403.4 585.4 434.3 585.5 285.3"/>
-                                <polygon points="528.6 274.2 506.8 261.6 450.2 294.3 450.2 323.5 472.5 336.7 472.5 306.7 528.6 274.2"/>
-                                <polygon points="450.2 335.3 450.2 362 508.9 397.3 533.1 382.4 533.1 355.6 508.9 371 450.2 335.3"/>
-                                <polygon points="542.8 309.7 516 294.2 539.5 280.5 566.3 295.9 566.3 361.4 542.8 376.2 542.8 309.7"/>
-                            </svg>
-                            <p>Onshape</p>
-                        </a>
-                        <p class="time-period">Mar 2023</p>
-                    </div>
-                    <p>
-                        Challenged with designing a robot to help the environment using COTS and VEX materials.
-                        My robotics team and I decided to focus on beach trash.
-                        Beach cleanliness significantly impacts local wildlife and can introduce large quantities of trash into the oceans.
-                        I focused on designing the sifting mechanism and the removable trash bin.
-                    </p>
-
-                    <div class="project-content"
-                        data-img='["../img/sandy/fronISO.webp","../img/sandy/backISO.webp"]'
-                        data-captions='["CAD view 1", "CAD view 2"]'>
-
-                        <img class="img-project enlargeable" src="../img/sandy/fronISO.webp" alt="CAD view 1" width="400">
-                        <div class="nav-buttons">
-                            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
-                            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
-                        </div>
-                        <p class="img-caption">CAD view 1</p>
-                    </div>
+                <!--floating-turbine-->
+                <section id="floating-turbine" class="project-frame">
+                    <iframe src="project-sections/floating-turbine.html" frameborder="0"></iframe>
                 </section>
 
-            </div><!-- /.project-list -->
+                <!--e-car>
+                <section id="e-car" class="project-frame">
+                    <iframe src="project-sections/e-car.html" frameborder="0"></iframe>
+                </section-->
+            </div>
         </main>
 
         <footer>
@@ -500,16 +161,17 @@
                 <li><a href="../index.html"><i data-feather="home" class="footer-icon"></i></a></li>
                 <li><a href="https://github.com/nat-krah" target="_blank"><i data-feather="github" class="footer-icon"></i></a></li>
                 <li><a href="https://www.linkedin.com/in/nat-krah/" target="_blank"><i data-feather="linkedin" class="footer-icon"></i></a></li>
-                <li><a href="mailto:nicholaskrah1@gmail.com" target="_blank"><i data-feather="mail" class="footer-icon"></i></a></li>
+                <li><a href="mailto:nmk9990@rit.edu"><i data-feather="mail" class="footer-icon"></i></a></li>
+                <li><a href="tel:+12073188509"><i data-feather="phone" class="footer-icon"></i></a></li>
             </ul>
-        </footer>
+        </footer> 
     </div>
 
     <!-- Image enlarge overlay -->
     <div id="imageOverlay">
         <img id="overlayImage" src="" alt="Enlarged view">
     </div>
-
     <script>feather.replace();</script>
 </body>
-</html>
+
+            

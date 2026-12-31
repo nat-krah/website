@@ -1,3 +1,4 @@
 {
-    "editor.experimentalWhitespaceRendering": "svg"
+    "editor.experimentalWhitespaceRendering": "svg",
+    "liveServer.settings.port": 5501
 }

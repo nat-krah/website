@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | Cubesat</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>SPEX CubeSat</h2>
+        </div>
+        <p class="time-period">Aug 2024 - Aug 2025</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>Subteam leader</p></li>
+            <li><p>Fusion 360 CAD Design work</p></li>
+            <li><p>KiCad PCB Design</p></li>
+            <li><p>Breadboard prototyping</p></li>
+            <li><p>COTS part selection</p></li>
+            <li><p>Radiation detection</p></li>
+            <li><p>Arduino microcontroller programming</p></li>
+        </ul>
+    </div>
+
+    <p>
+        In CubeSat we were exploring radiation deflection methods in search of lighter and cheaper ways to protect electronic components and astronauts.
+        We were working on the design and construction of a small 1U CubeSat with several radiation sensors to prove mission success and get baseline data before expanding to a full research satellite.
+        I served as payload lead, organizing efforts to design custom radiation detectors that would integrate within the CubeSat.
+        <br><br>
+        As payload lead I made sure we were on pace with the larger team.
+        With little experience in PCB design and radiation, I taught myself KiCad, elementary circuits, and the core concepts of radiation physics.
+        Using this knowledge I trained my peers.
+    </p>
+    <p class="read-more-content">
+        <br>
+        The payload board consists of three main sections: the controller, the scintillating counter, and the Geiger counter.
+        To record each event, compile the results, and manage the data, we use an Arduino Nano, and on the final board would simply use the ATmega328.
+        The chip connects to the greater CubeSat using a CAN bus.
+        The Geiger counter followed a standard low-power handheld setup and the scintillating counter was modeled after <a href="http://www.cosmicwatch.lns.mit.edu/" class="in-text-link" target="_blank">Cosmic Watch's desktop muon detector</a>.
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/cubesat/cubesat-at-imagine.webp", "../img/cubesat/geiger-scintillating.webp"]'
+        data-captions='["CubeSat at Imagine RIT", "Scintillating and Geiger counter"]'>
+
+        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
+        <img class="img-project enlargeable" src="../img/cubesat/cubesat-at-imagine.webp" alt="CubeSat at Imagine RIT" width="400">
+        <div class="nav-buttons">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">CubeSat at Imagine RIT</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>

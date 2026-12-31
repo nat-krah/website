@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="personal website">
+    <meta name="author" content="Nat Krah">
+
+    <title>nat-krah | Vex Spin Up</title>
+    <link rel="icon" href="../assets/faveicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../../scripts/cycle-img.js"></script>
+    <script defer src="../../scripts/enlarge.js"></script>
+    <script defer src="../../scripts/read-more.js"></script>
+    <script defer src="../../scripts/light-dark-toggle.js"></script>
+</head>
+
+<body class="subsection">
+
+    <div class="section-info">
+        <div class="section-info-left">
+            <h2>Vex Spin Up</h2>
+            <a href="https://www.youtube.com/watch?v=wIZgvVDZc2Y" target="_blank" class="btn nowrap section-btn">
+                <i data-feather="youtube"></i>
+                <p>Competition</p>
+            </a>
+        </div>
+        <p class="time-period">Apr 2022 - Apr 2023</p>
+    </div>
+
+    <div class="skills-wrapper">
+        <p class="skills-header">Skills:</p>
+        <ul class="skills">
+            <li><p>OnShape CAD design work</p></li>
+            <li><p>Fast passed prototyping and iterative design</p></li>
+            <li><p>Manual and CNC Machining</p></li>
+            <li><p>Documentation and organization</p></li>
+        </ul>
+    </div>
+
+    <p>
+        VRC is the world's largest competitive robotics league.
+        In 2022, my team made it to the state semi-finals with a win rate of 92 percent (24 wins, 2 losses).
+        My main responsibilities focused on storing discs, expansion, and documentation.
+        <br><br>
+        This was the first year that my team conducted proper documentation and I spearheaded this initiative.
+        With success and momentum from the previous year, we wanted every opportunity we could use to succeed, and one criterion to push forward was proper documentation.
+    </p>
+    <p class="read-more-content">
+        <br>
+        Our first design featured a top-loading hopper, 3000 rpm flywheel, and a mecanum drive for strafing.
+        It could shoot across the field but struggled shooting up close, and the intake consistently clogged.
+        <br><br>
+        Our second iteration featured a bottom-loading hopper, 4-wheel intake, string launcher, sleds (for pushing discs), and custom odometry for position tracking.
+        This robot was significantly more competitive and the one we used to win the majority of our matches.
+    </p>
+
+    <div class="project-content"
+        data-img='["../img/vex-spin-up/3-crown.webp", "../img/vex-spin-up/disk.webp", "../img/vex-spin-up/string.webp"]'
+        data-captions='["Robot with awards from one competition", "Robot launching discs", "Robot launching string"]'>
+
+        <button class="section-btn btn read-more-btn"><p>Read more</p></button>
+        <img class="img-project enlargeable" src="../img/vex-spin-up/3-crown.webp" alt="Robot with awards from one competition" width="400">
+        <div class="nav-buttons">
+            <button class="img-nav-btn prev-btn"><i data-feather="arrow-left"></i></button>
+            <button class="img-nav-btn next-btn"><i data-feather="arrow-right"></i></button>
+        </div>
+        <p class="img-caption">Robot with awards from one competition</p>
+    </div>
+
+    <script>feather.replace();</script>
+    <script>
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        parent.postMessage({ type: 'frame-height', height }, '*');
+    }).observe(document.body);
+    </script>
+
+    <!-- Image enlarge overlay -->
+    <div id="imageOverlay">
+        <img id="overlayImage" src="" alt="Enlarged view">
+    </div>
+</body>
+</html>
